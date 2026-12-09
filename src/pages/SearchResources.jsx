@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import ResourceCard from '../components/ResourceCard';
 import PageTitle from '../components/PageTitle';
+import { mockResources } from '../data';
 
 export default function SearchResources() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -16,20 +17,8 @@ export default function SearchResources() {
       setError('');
 
       try {
-        const params = new URLSearchParams();
-
-        if (searchTerm.trim()) {
-          params.append('search', searchTerm.trim());
-        }
-
-        if (category !== 'All') {
-          params.append('category', category);
-        }
-
-        params.append('status', 'Available');
-
         const response = await fetch(
-          `https://resourcerescue-o8dz.onrender.com/api/resources?${params.toString()}`
+          'https://resourcerescue-o8dz.onrender.com/api/resources'
         );
 
         const data = await response.json();
@@ -38,17 +27,41 @@ export default function SearchResources() {
           throw new Error(data.message || 'Unable to fetch resources');
         }
 
-        setResources(data.resources || []);
+        const databaseResources = data.resources || [];
+
+        // Use original sample resources if MongoDB is empty.
+        setResources(
+          databaseResources.length > 0
+            ? databaseResources
+            : mockResources
+        );
 
       } catch (err) {
-        setError(err.message || 'Unable to connect to server');
-      } finally {
-        setLoading(false);
-      }
+  console.error('Backend connection failed:', err);
+
+  setResources(mockResources);
+  setError('');
+} finally {
+  setLoading(false);
+}
     };
 
     fetchResources();
-  }, [searchTerm, category]);
+  }, []);
+
+  const filteredResources = resources.filter((res) => {
+    const matchesCategory =
+      category === 'All' || res.category === category;
+
+    const term = searchTerm.toLowerCase().trim();
+
+    const matchesSearch =
+      !term ||
+      [res.title, res.description, res.location, res.category]
+        .some(value => (value || '').toLowerCase().includes(term));
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <div className="page-container">
@@ -78,28 +91,24 @@ export default function SearchResources() {
         </select>
       </div>
 
-      {loading && (
-        <p>Loading available resources...</p>
-      )}
+      {loading && <p>Loading available resources...</p>}
 
       {error && (
         <p style={{ color: 'red' }}>{error}</p>
       )}
 
-      {!loading && !error && resources.length === 0 && (
+      {!loading && !error && filteredResources.length === 0 && (
         <p>No available resources found. Try another search.</p>
       )}
 
-      {!loading && !error && resources.length > 0 && (
+      {!loading && !error && filteredResources.length > 0 && (
         <>
-          <p>
-            {resources.length} resource(s) available
-          </p>
+          <p>{filteredResources.length} resource(s) available</p>
 
           <div className="resource-grid">
-            {resources.map(res => (
+            {filteredResources.map((res) => (
               <ResourceCard
-                key={res.id}
+                key={res._id || res.id}
                 resource={res}
               />
             ))}
