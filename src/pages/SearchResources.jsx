@@ -29,7 +29,7 @@ export default function SearchResources() {
         params.append('status', 'Available');
 
         const response = await fetch(
-          `http://localhost:5000/api/resources?${params.toString()}`
+          `http://https://resourcerescue-o8dz.onrender.com/api/resources?${params.toString()}`
         );
 
         const data = await response.json();

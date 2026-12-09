@@ -11,7 +11,7 @@ export default function Dashboard() {
   useEffect(() => {
     const loadStats = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/dashboard/stats', {
+        const response = await fetch('http://https://resourcerescue-o8dz.onrender.com/api/dashboard/stats', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }

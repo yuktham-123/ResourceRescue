@@ -18,7 +18,7 @@ export default function ResourceDetails() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/resources/${id}`
+          `http://https://resourcerescue-o8dz.onrender.com/api/resources/${id}`
         );
 
         const data = await response.json();

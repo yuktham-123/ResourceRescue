@@ -40,7 +40,7 @@ export default function AddResource() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/resources',
+        'http://https://resourcerescue-o8dz.onrender.com/api/resources',
         {
           method: 'POST',
           headers: {
