@@ -44,7 +44,7 @@ export default function Requests() {
         }
 
         const response = await fetch(
-          'http://https://resourcerescue-o8dz.onrender.com/api/requests',
+          'https://resourcerescue-o8dz.onrender.com/api/requests',
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -80,7 +80,7 @@ export default function Requests() {
     const fetchResource = async () => {
       try {
         const response = await fetch(
-          `http://https://resourcerescue-o8dz.onrender.com/api/resources/${resourceId}`
+          `https://resourcerescue-o8dz.onrender.com/api/resources/${resourceId}`
         );
 
         const data = await response.json();
@@ -115,7 +115,7 @@ export default function Requests() {
 
     try {
       const response = await fetch(
-        'http://https://resourcerescue-o8dz.onrender.com/api/requests',
+        'https://resourcerescue-o8dz.onrender.com/api/requests',
         {
           method: 'POST',
           headers: {
@@ -154,7 +154,7 @@ export default function Requests() {
 
     try {
       const response = await fetch(
-        `http://https://resourcerescue-o8dz.onrender.com/api/requests/${id}/status`,
+        `https://resourcerescue-o8dz.onrender.com/api/requests/${id}/status`,
         {
           method: 'PATCH',
           headers: {

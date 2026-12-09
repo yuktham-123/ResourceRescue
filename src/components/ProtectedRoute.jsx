@@ -16,7 +16,7 @@ export default function ProtectedRoute({ children }) {
 
       try {
         const response = await fetch(
-          'http://https://resourcerescue-o8dz.onrender.com/api/auth/me',
+          'https://resourcerescue-o8dz.onrender.com/api/auth/me',
           {
             headers: {
               Authorization: `Bearer ${token}`

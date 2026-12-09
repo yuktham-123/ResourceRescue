@@ -10,7 +10,7 @@ export default function Admin() {
   useEffect(() => {
     const loadStats = async () => {
       try {
-        const response = await fetch('http://https://resourcerescue-o8dz.onrender.com/api/dashboard/admin', {
+        const response = await fetch('https://resourcerescue-o8dz.onrender.com/api/dashboard/admin', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }

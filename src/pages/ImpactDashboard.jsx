@@ -10,7 +10,7 @@ export default function ImpactDashboard() {
   useEffect(() => {
     const loadImpact = async () => {
       try {
-        const response = await fetch('http://https://resourcerescue-o8dz.onrender.com/api/dashboard/impact');
+        const response = await fetch('https://resourcerescue-o8dz.onrender.com/api/dashboard/impact');
         const data = await response.json();
 
         if (!response.ok) throw new Error(data.message);

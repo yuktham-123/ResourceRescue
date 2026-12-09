@@ -18,7 +18,7 @@ export default function Login() {
 
     try {
       const response = await fetch(
-        'http://https://resourcerescue-o8dz.onrender.com/api/auth/login',
+        'https://resourcerescue-o8dz.onrender.com/api/auth/login',
         {
           method: 'POST',
           headers: {

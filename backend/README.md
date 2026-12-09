@@ -15,7 +15,7 @@ Express + MongoDB API designed for the ResourceRescue React/Vite frontend.
    ```powershell
    npm run dev
    ```
-6. Check `http://https://resourcerescue-o8dz.onrender.com/api/health`.
+6. Check `https://resourcerescue-o8dz.onrender.com/api/health`.
 
 ## API routes
 

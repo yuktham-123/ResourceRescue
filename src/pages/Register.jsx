@@ -26,7 +26,7 @@ export default function Register() {
 
     try {
       const response = await fetch(
-        'http://https://resourcerescue-o8dz.onrender.com/api/auth/register',
+        'https://resourcerescue-o8dz.onrender.com/api/auth/register',
         {
           method: 'POST',
           headers: {

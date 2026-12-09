@@ -44,7 +44,7 @@ const AIAssistant = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('http://https://resourcerescue-o8dz.onrender.com/api/chat', {
+      const response = await fetch('https://resourcerescue-o8dz.onrender.com/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

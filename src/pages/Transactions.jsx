@@ -12,7 +12,7 @@ export default function Transactions() {
       try {
         const token = localStorage.getItem('token');
 
-        const response = await fetch('http://https://resourcerescue-o8dz.onrender.com/api/transactions', {
+        const response = await fetch('https://resourcerescue-o8dz.onrender.com/api/transactions', {
           headers: {
             Authorization: `Bearer ${token}`
           }
