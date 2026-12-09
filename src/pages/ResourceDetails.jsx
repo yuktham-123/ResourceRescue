@@ -1,10 +1,11 @@
-
+import { mockResources } from '../data';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PageTitle from '../components/PageTitle';
 
 export default function ResourceDetails() {
   const { id } = useParams();
+  console.log('Resource ID from URL:', id);
   const navigate = useNavigate();
 
   const [resource, setResource] = useState(null);
@@ -15,6 +16,15 @@ export default function ResourceDetails() {
     const fetchResource = async () => {
       setLoading(true);
       setError('');
+      const sampleResource = mockResources.find(
+  item => String(item.id) === String(id)
+);
+
+if (sampleResource) {
+  setResource(sampleResource);
+  setLoading(false);
+  return;
+}
 
       try {
         const response = await fetch(
