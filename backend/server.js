@@ -10,6 +10,7 @@ import requestRoutes from './routes/requests.js';
 import transactionRoutes from './routes/transactions.js';
 import dashboardRoutes from './routes/dashboard.js';
 import chatRoutes from './routes/chat.js';
+import adminRoutes from './routes/admin.js';
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL?.split(',').map(value => value.trim()) || 'http://localhost:5173' }));
@@ -21,6 +22,7 @@ app.use('/api/resources', resourceRoutes);
 app.use('/api/requests', requestRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/chat', chatRoutes);
 app.use((req, res) => res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` }));
 app.use((error, _req, res, _next) => {
