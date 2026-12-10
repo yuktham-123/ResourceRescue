@@ -15,18 +15,15 @@ const serializeRequest = request => ({
   requestDate: request.createdAt?.toISOString().slice(0, 10) || ''
 });
 
-// Receiver submits a request.
 router.post('/', async (req, res, next) => {
   try {
     if (req.user.role !== 'receiver') {
       return res.status(403).json({ message: 'Only receivers can request resources' });
     }
-
     const { resourceId, notes = '' } = req.body;
     if (!mongoose.isValidObjectId(resourceId)) {
       return res.status(400).json({ message: 'A valid resourceId is required' });
     }
-
     const resource = await Resource.findById(resourceId);
     if (!resource) return res.status(404).json({ message: 'Resource not found' });
     if (resource.status !== 'Available') {
@@ -35,7 +32,6 @@ router.post('/', async (req, res, next) => {
     if (resource.donorId.toString() === req.user.id) {
       return res.status(400).json({ message: 'You cannot request your own resource' });
     }
-
     const existing = await ResourceRequest.findOne({
       resource: resourceId,
       requesterId: req.user._id,
@@ -44,21 +40,17 @@ router.post('/', async (req, res, next) => {
     if (existing) {
       return res.status(409).json({ message: 'You already have an active request for this resource' });
     }
-
     const request = await ResourceRequest.create({
       resource: resource._id,
       requestedBy: req.user.fullName,
       requesterId: req.user._id,
       notes: String(notes).trim()
     });
-
     await request.populate('resource', 'title category donor image status location');
     res.status(201).json({ message: 'Request submitted successfully', request: serializeRequest(request) });
   } catch (error) { next(error); }
 });
 
-// Receivers see their own requests, donors see requests for their listings,
-// and admins can see every request.
 router.get('/', async (req, res, next) => {
   try {
     let filter = {};
@@ -70,29 +62,23 @@ router.get('/', async (req, res, next) => {
     } else {
       filter = { requesterId: req.user._id };
     }
-
     const requests = await ResourceRequest.find(filter)
       .populate('resource', 'title category donor image status location')
       .populate('requesterId', 'fullName email')
       .sort({ createdAt: -1 });
-
     res.json({ requests: requests.map(serializeRequest) });
   } catch (error) { next(error); }
 });
 
-// Admin or the resource's donor can approve/decline; only an approved
-// request can subsequently be marked completed.
 router.patch('/:id/status', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid request id' });
     }
-
     const { status } = req.body;
     if (!['Approved', 'Declined', 'Completed'].includes(status)) {
       return res.status(400).json({ message: 'Invalid request status' });
     }
-
     const request = await ResourceRequest.findById(req.params.id).populate('resource');
     if (!request) return res.status(404).json({ message: 'Request not found' });
     if (!request.resource) {
@@ -125,13 +111,18 @@ router.patch('/:id/status', async (req, res, next) => {
       if (status === 'Approved' && request.resource.status !== 'Available') {
         return res.status(409).json({ message: 'This resource is no longer available' });
       }
-
       request.status = status;
       await request.save();
 
       if (status === 'Approved') {
         request.resource.status = 'Claimed';
         await request.resource.save();
+        // A resource can be accepted by only one receiver. Close competing
+        // pending requests so they do not remain stuck in Pending forever.
+        await ResourceRequest.updateMany(
+          { resource: request.resource._id, _id: { $ne: request._id }, status: 'Pending' },
+          { $set: { status: 'Declined' } }
+        );
         await Transaction.create({
           resource: request.resource._id,
           donor: request.resource.donor,
